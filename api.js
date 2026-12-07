@@ -1,5 +1,5 @@
 /*
- * Connects the site's forms to the Attendly Starter API. Set these after Starter is deployed:
+ * Connects the site's forms to the AcadEasy Starter API. Set these after Starter is deployed:
  * - baseUrl: the stack's SiteUrl output, with no trailing slash. Empty keeps the forms switched off.
  * - turnstileSiteKey: Cloudflare Turnstile's public site key.
  * - centreSlug: the --slug given to add-centre.
@@ -7,7 +7,7 @@
  */
 window.siteApi = (function () {
   //const SETTINGS = { baseUrl: '', turnstileSiteKey: '', centreSlug: 'champion-debating' };
-  const SETTINGS = { baseUrl: 'https://hyjmjulmzl.execute-api.ap-southeast-2.amazonaws.com', turnstileSiteKey: '1x00000000000000000000AA', centreSlug: 'champion-debating' };
+  const SETTINGS = { baseUrl: 'https://1xw1m0d9pj.execute-api.ap-southeast-2.amazonaws.com', turnstileSiteKey: '1x00000000000000000000AA', centreSlug: 'champion-debating' };
   const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
   function isConfigured() {
