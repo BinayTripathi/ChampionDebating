@@ -64,8 +64,8 @@ function translateJsonLd(json) {
     if (node.startsWith(siteUrl)) return toZhUrl(node);
     return plainLookup.get(node) ?? node;
   };
-  // The organisation and website describe the business, not this page: leave them as they are.
-  data['@graph'] = data['@graph'].map((n) => (['EducationalOrganization', 'WebSite'].includes(n['@type']) ? n : walk(n)));
+  // The organisation, campuses and website describe the business, not this page: leave them as they are.
+  data['@graph'] = data['@graph'].map((n) => (['EducationalOrganization', 'LocalBusiness', 'WebSite'].includes(n['@type']) ? n : walk(n)));
   return JSON.stringify(data, null, 2).split('\n').map((line) => `  ${line}`).join('\n');
 }
 
@@ -99,7 +99,7 @@ function buildZh(en, page) {
     .replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="${zhUrl(page)}">`)
     .replace(/<meta property="og:url" content="[^"]+">/, `<meta property="og:url" content="${zhUrl(page)}">`)
     .replace(/(<link href="https:\/\/fonts\.googleapis\.com[^>]+>)/, `$1\n  ${CJK_FONT}`)
-    .replace(/<a class="(nav|menu)__lang" href="zh\/([^"]+)" lang="zh-Hans" hreflang="zh-Hans">中文<\/a>/g,
+    .replace(/<a class="(nav|menu)__lang" href="zh\/([^"]*)" lang="zh-Hans" hreflang="zh-Hans">中文<\/a>/g,
       '<a class="$1__lang" href="../$2" lang="en" hreflang="en-AU">EN</a>')
     .replace(/ (src|href|data-photo)="(?!https?:|\.\.\/|#|mailto:|tel:)([^"]+\.(?:css|js|png|jpe?g|svg|webp|mp4)(?:\?[^"]*)?)"/g, ' $1="../$2"')
     .replace(/(<script type="application\/ld\+json">\n)([\s\S]*?)(\n  <\/script>)/, (m, open, json, close) => open + translateJsonLd(json) + close);
@@ -108,7 +108,8 @@ function buildZh(en, page) {
 
 mkdirSync(join(root, 'zh'), { recursive: true });
 const outputs = PAGES.map((page) => {
-  const en = withHreflang(readFileSync(join(root, page), 'utf8'), page);
+  // Windows checkouts have CRLF, which the patterns above don't match.
+  const en = withHreflang(readFileSync(join(root, page), 'utf8').replace(/\r+\n/g, '\n'), page);
   return { page, en, zh: buildZh(en, page) };
 });
 
