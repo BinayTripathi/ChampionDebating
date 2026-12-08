@@ -7,7 +7,7 @@
  */
 window.siteApi = (function () {
   //const SETTINGS = { baseUrl: '', turnstileSiteKey: '', centreSlug: 'champion-debating' };
-  const SETTINGS = { baseUrl: 'https://1xw1m0d9pj.execute-api.ap-southeast-2.amazonaws.com', turnstileSiteKey: '1x00000000000000000000AA', centreSlug: 'champion-debating' };
+  const SETTINGS = { baseUrl: 'https://1xw1m0d9pj.execute-api.ap-southeast-2.amazonaws.com', turnstileSiteKey: '0x4AAAAAAGlFhj1XmtfITUns', centreSlug: 'champion-debating' };
   const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
   function isConfigured() {
