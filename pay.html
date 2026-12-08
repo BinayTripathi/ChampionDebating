@@ -29,7 +29,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=98">
+  <link rel="stylesheet" href="styles.css?v=99">
   <script src="https://js.stripe.com/endive/stripe.js"></script>
 </head>
 <body>
@@ -124,10 +124,17 @@
                   <p>Early bird price. Pay by 22 December 2026.</p>
                 </div>
                 <div class="package" data-package="term-1" hidden>
+                  <p class="package__price"><b>$660</b></p>
                   <p>Term 1, 8 weeks.</p>
                 </div>
-                <div class="package" data-package="combo" hidden>
-                  <p>Term 1 (8 weeks, $660) and Term 2 (10 weeks, $825), together for $1,340. Pay by 22 December 2026.</p>
+                <div class="package package--offer" data-package="combo" hidden>
+                  <p class="package__price"><s><span class="sr-only">Original price</span> $1,485</s> <b><span class="sr-only">Now</span> $1,340</b></p>
+                  <ul class="package__terms">
+                    <li><span>Term 1 · 8 weeks</span> <span>$660</span></li>
+                    <li><span>Term 2 · 10 weeks</span> <span>$825</span></li>
+                    <li><span>Combo saving</span> <span>−$145</span></li>
+                  </ul>
+                  <p>Combo price. Pay by 22 December 2026.</p>
                 </div>
               </div>
               <div class="field">
