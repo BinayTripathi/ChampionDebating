@@ -681,6 +681,7 @@ ul { list-style: none; }
 .coach { display: flex; flex-direction: column; gap: 12px; }
 .coach .h3 { margin-bottom: 6px; }
 .coach__photo { width: 96px; height: 96px; margin-bottom: 14px; border-radius: 50%; object-fit: cover; }
+.coach__video { align-self: flex-start; }
 .coach__label { margin-top: 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-bright); }
 
 .workshop__speaker { margin: 8px 0 14px; color: var(--sky-soft); font-weight: 600; font-size: 0.95rem; }
@@ -893,7 +894,8 @@ ul { list-style: none; }
 .poster-viewer[open] { display: grid; place-items: center; }
 .poster-viewer::backdrop { background: rgb(5 12 30 / 0.88); }
 .poster-viewer img { width: auto; height: auto; max-width: min(92vw, 960px); max-height: 92vh; border-radius: 12px; cursor: zoom-out; }
-.poster-viewer__close { position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #10162f; font-size: 1.75rem; line-height: 1; cursor: pointer; }
+.poster-viewer video { max-width: 92vw; height: min(86vh, 1280px); aspect-ratio: 9 / 16; border-radius: 12px; background: #000; }
+.poster-viewer__close { z-index: 1; position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #10162f; font-size: 1.75rem; line-height: 1; cursor: pointer; }
 .poster img { display: block; width: 100%; height: auto; }
 .price { display: flex; align-items: baseline; gap: 10px; margin: 28px 0 8px; }
 .price b { font-family: var(--font-display); font-weight: 400; font-size: clamp(4rem, 7vw, 6rem); line-height: 1; color: var(--sky-pale); }
@@ -983,6 +985,8 @@ ul { list-style: none; }
 }
 .channels dt { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue); font-weight: 600; }
 .channels dd { font-family: var(--font-display); font-size: 1.45rem; text-align: right; }
+/* Keeps a postcode or suburb from wrapping onto a line of its own. */
+.channels dd, .footer__grid li { text-wrap: balance; }
 .channels dd a { transition: color 0.5s var(--ease); }
 .channels dd a:hover { color: var(--blue-bright); }
 
@@ -1129,7 +1133,11 @@ body.menu-open .book-bar { visibility: hidden; }
 .package--offer { background: rgba(216, 176, 98, 0.22); box-shadow: inset 0 0 0 1.5px var(--gold); }
 .package__price { display: flex; align-items: baseline; gap: 14px; }
 .package__price s { font-size: 1.3rem; color: var(--text-dark-muted); text-decoration-color: var(--red); text-decoration-thickness: 2px; }
-.package__price b { font-size: 2.2rem; line-height: 1.2; color: var(--red); }
+.package__price b { font-size: 2.2rem; line-height: 1.2; }
+.package--offer .package__price b { color: var(--red); }
+.package__terms { margin: 8px 0 12px; }
+.package__terms li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--hair-dark); font-variant-numeric: tabular-nums; }
+.package__terms li:last-child { font-weight: 700; }
 .pay__total {
   display: flex; justify-content: space-between; align-items: baseline;
   padding-top: 18px; border-top: 1px solid var(--hair-dark);
@@ -1183,8 +1191,8 @@ body.menu-open .book-bar { visibility: hidden; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
 
-/* The bar's large logo and tabs need ~1100px; below that the menu button takes over. */
-@media (max-width: 1100px) {
+/* The bar's large logo and tabs need ~1210px; below that the menu button takes over. */
+@media (max-width: 1220px) {
   .nav { width: calc(100% - 32px); justify-content: space-between; padding-left: 18px; }
   .nav__links, .nav .btn { display: none; }
   .nav__toggle { display: block; }
