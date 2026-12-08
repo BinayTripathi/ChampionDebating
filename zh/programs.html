@@ -30,7 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="stylesheet" href="../styles.css?v=97">
+  <link rel="stylesheet" href="../styles.css?v=98">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -248,6 +248,106 @@
             }
           }
         ]
+      },
+      {
+        "@type": "Event",
+        "name": "Debating workshop: Argument Preparation",
+        "startDate": "2026-11-08T10:00:00+11:00",
+        "endDate": "2026-11-08T11:00:00+11:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+        "location": {
+          "@type": "VirtualLocation",
+          "url": "https://www.championdebating.com.au/programs.html#workshops"
+        },
+        "organizer": {
+          "@id": "https://www.championdebating.com.au/#organization"
+        },
+        "performer": {
+          "@type": "Person",
+          "name": "Darshanik"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "30",
+          "priceCurrency": "AUD",
+          "url": "https://www.championdebating.com.au/programs.html#workshops"
+        }
+      },
+      {
+        "@type": "Event",
+        "name": "Debating workshop: Manner & Preparation During Competition",
+        "startDate": "2026-11-22T10:00:00+11:00",
+        "endDate": "2026-11-22T11:00:00+11:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+        "location": {
+          "@type": "VirtualLocation",
+          "url": "https://www.championdebating.com.au/programs.html#workshops"
+        },
+        "organizer": {
+          "@id": "https://www.championdebating.com.au/#organization"
+        },
+        "performer": {
+          "@type": "Person",
+          "name": "Michael"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "30",
+          "priceCurrency": "AUD",
+          "url": "https://www.championdebating.com.au/programs.html#workshops"
+        }
+      },
+      {
+        "@type": "Event",
+        "name": "Debating workshop: Rebuttal & Clash",
+        "startDate": "2026-11-29T10:00:00+11:00",
+        "endDate": "2026-11-29T11:00:00+11:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+        "location": {
+          "@type": "VirtualLocation",
+          "url": "https://www.championdebating.com.au/programs.html#workshops"
+        },
+        "organizer": {
+          "@id": "https://www.championdebating.com.au/#organization"
+        },
+        "performer": {
+          "@type": "Person",
+          "name": "Maria"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "30",
+          "priceCurrency": "AUD",
+          "url": "https://www.championdebating.com.au/programs.html#workshops"
+        }
+      },
+      {
+        "@type": "Event",
+        "name": "Debating workshop: Weighing",
+        "startDate": "2026-11-15T10:00:00+11:00",
+        "endDate": "2026-11-15T11:00:00+11:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+        "location": {
+          "@type": "VirtualLocation",
+          "url": "https://www.championdebating.com.au/programs.html#workshops"
+        },
+        "organizer": {
+          "@id": "https://www.championdebating.com.au/#organization"
+        },
+        "performer": {
+          "@type": "Person",
+          "name": "Ambika"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "30",
+          "priceCurrency": "AUD",
+          "url": "https://www.championdebating.com.au/programs.html#workshops"
+        }
       }
     ]
   }
@@ -264,9 +364,23 @@
       </a>
       <div class="nav__links">
         <a href="index.html">首页</a>
-        <a href="programs.html" aria-current="page">课程</a>
+        <div class="nav__item">
+          <a href="programs.html" aria-current="page">课程</a>
+          <div class="nav__sub">
+            <a href="programs.html#programs">辩论课程</a>
+            <a href="programs.html#calendar">学期日历</a>
+            <a href="programs.html#holiday">假期课程</a>
+            <a href="programs.html#workshops">工作坊</a>
+          </div>
+        </div>
         <a href="coaches.html">教练</a>
-        <a href="competitions.html">赛事</a>
+        <div class="nav__item">
+          <a href="competitions.html">赛事</a>
+          <div class="nav__sub">
+            <a href="competitions.html#results">往期赛事</a>
+            <a href="competitions.html#future">未来赛事</a>
+          </div>
+        </div>
         <a href="contact.html">联系我们</a>
       </div>
       <a class="nav__lang" href="../programs.html" lang="en" hreflang="en-AU">EN</a>
@@ -279,8 +393,18 @@
       <div class="menu__links">
         <a href="index.html"><span style="--i:0">首页</span></a>
         <a href="programs.html" aria-current="page"><span style="--i:1">课程</span></a>
+        <div class="menu__sub">
+          <a href="programs.html#programs"><span style="--i:1">辩论课程</span></a>
+          <a href="programs.html#calendar"><span style="--i:1">学期日历</span></a>
+          <a href="programs.html#holiday"><span style="--i:1">假期课程</span></a>
+          <a href="programs.html#workshops"><span style="--i:1">工作坊</span></a>
+        </div>
         <a href="coaches.html"><span style="--i:2">教练</span></a>
         <a href="competitions.html"><span style="--i:3">赛事</span></a>
+        <div class="menu__sub">
+          <a href="competitions.html#results"><span style="--i:3">往期赛事</span></a>
+          <a href="competitions.html#future"><span style="--i:3">未来赛事</span></a>
+        </div>
         <a href="contact.html"><span style="--i:4">联系我们</span></a>
       </div>
       <div class="menu__foot">
@@ -432,6 +556,64 @@
       </div>
     </section>
 
+    <section class="section section--paper" id="calendar" aria-labelledby="calendar-title">
+      <div class="container">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="eyebrow">学期日历</span>
+            <h2 class="h2" id="calendar-title">2027 年第一、第二学期。</h2>
+          </div>
+          <p class="lede" data-reveal style="--d:120ms">每周日、周三和周四上课。第一学期共 8 周，1 月 31 日至 3 月 25 日；第二学期共 10 周，4 月 11 日至 6 月 17 日。</p>
+        </div>
+        <ul class="calendar__legend">
+          <li class="is-sun">周日课程</li>
+          <li class="is-wed">周三课程</li>
+          <li class="is-thu">周四课程</li>
+          <li class="is-first">学期第一课</li>
+          <li class="is-anzac">澳新军团日（Anzac Day）</li>
+        </ul>
+        <div class="calendar" data-calendar></div>
+      </div>
+    </section>
+
+    <section class="section section--cream refer-band" id="holiday" aria-labelledby="holiday-title">
+      <div class="container refer-band__inner">
+        <div data-reveal>
+          <span class="eyebrow">假期课程</span>
+          <h2 class="h2" id="holiday-title">学校假期<em>辩论训练营。</em></h2>
+          <p class="lede">学校假期强化训练。下一期日期请向我们咨询。</p>
+        </div>
+        <a class="btn btn--primary" href="contact.html#book">立即咨询
+          <span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section--blue on-dark" id="workshops" aria-labelledby="workshops-title">
+      <div class="container">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="eyebrow">2026 辩论工作坊系列</span>
+            <h2 class="h2" id="workshops-title">向国际辩手学习。</h2>
+          </div>
+          <p class="lede" data-reveal style="--d:120ms">四场线上工作坊，由曾代表澳大利亚、加拿大和美国出战世界中学辩论锦标赛、并就读于哈佛与耶鲁的辩手主讲。所有工作坊均通过 Zoom 进行，墨尔本时间上午 10:00–11:00。</p>
+        </div>
+        <div class="posters" data-reveal>
+          <a class="poster" href="../workshop-series.webp"><img src="../workshop-series.webp" alt="2026 辩论工作坊系列海报：11 月 8、15、22、29 日四场 Zoom 工作坊，由哈佛与耶鲁辩手主讲，墨尔本时间上午 10:00–11:00。单场 30 澳元，全套 100 澳元。" width="1060" height="1499" loading="lazy"></a>
+          <a class="poster" href="../workshop-darshanik.webp"><img src="../workshop-darshanik.webp" alt="工作坊海报：论点准备，主讲 Darshanik（哈佛大学，2023 年 WSDC 澳大利亚国家队队长）。" width="1060" height="1499" loading="lazy"></a>
+          <a class="poster" href="../workshop-ambika.webp"><img src="../workshop-ambika.webp" alt="工作坊海报：比较与权衡，主讲 Ambika（哈佛大学，2023 年随美国国家队获 WSDC 冠军）。" width="1060" height="1499" loading="lazy"></a>
+          <a class="poster" href="../workshop-michael.webp"><img src="../workshop-michael.webp" alt="工作坊海报：辩论风格与表达，主讲 Michael（耶鲁大学，2024 年 WSDC 澳大利亚国家队成员）。" width="1060" height="1499" loading="lazy"></a>
+          <a class="poster" href="../workshop-maria.webp"><img src="../workshop-maria.webp" alt="工作坊海报：反驳与交锋，主讲 Maria（哈佛大学，2023 年 WSDC 加拿大国家队成员）。" width="1060" height="1499" loading="lazy"></a>
+        </div>
+        <div class="workshops__book" data-reveal>
+          <p class="price"><b>$30</b><span>澳元 / 单场 · 全系列 <strong>$100</strong></span></p>
+          <a class="btn btn--primary" href="contact.html#book">登记报名意向
+            <span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--paper" id="faq" aria-labelledby="faq-title">
       <div class="container split">
         <div class="split__sticky" data-reveal>
@@ -515,7 +697,7 @@
           <ul>
             <li><a href="programs.html#programs">学期课程</a></li>
             <li><a href="programs.html#timetable">课表</a></li>
-            <li><a href="competitions.html#workshops">2026 工作坊系列</a></li>
+            <li><a href="programs.html#workshops">2026 工作坊系列</a></li>
           </ul>
         </div>
         <div>
@@ -547,5 +729,6 @@
   </footer>
 
   <script src="../main.js?v=17" defer></script>
+  <script src="../calendar.js?v=1" defer></script>
 </body>
 </html>

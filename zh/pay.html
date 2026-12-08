@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>在线缴纳辩论课程费用 | 冠军辩论</title>
-  <meta name="description" content="在线通过银行卡或 PayTo 缴纳冠军辩论的学期费用或工作坊费用，收据将通过邮件发送。辩论课程覆盖 Balwyn、Glen Waverley 及线上。">
+  <meta name="description" content="在线通过银行卡或 PayTo 缴纳冠军辩论的学期费用，收据将通过邮件发送。辩论课程覆盖 Balwyn、Glen Waverley 及线上。">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://www.championdebating.com.au/zh/pay.html">
   <link rel="alternate" hreflang="en-AU" href="https://www.championdebating.com.au/pay.html">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Champion Debating">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="在线缴纳辩论课程费用 | 冠军辩论">
-  <meta property="og:description" content="在线通过银行卡或 PayTo 缴纳冠军辩论的学期费用或工作坊费用，收据将通过邮件发送。辩论课程覆盖 Balwyn、Glen Waverley 及线上。">
+  <meta property="og:description" content="在线通过银行卡或 PayTo 缴纳冠军辩论的学期费用，收据将通过邮件发送。辩论课程覆盖 Balwyn、Glen Waverley 及线上。">
   <meta property="og:url" content="https://www.championdebating.com.au/zh/pay.html">
   <meta property="og:image" content="https://www.championdebating.com.au/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="stylesheet" href="../styles.css?v=97">
+  <link rel="stylesheet" href="../styles.css?v=98">
   <script src="https://js.stripe.com/endive/stripe.js"></script>
 </head>
 <body>
@@ -44,9 +44,23 @@
       </a>
       <div class="nav__links">
         <a href="index.html">首页</a>
-        <a href="programs.html">课程</a>
+        <div class="nav__item">
+          <a href="programs.html">课程</a>
+          <div class="nav__sub">
+            <a href="programs.html#programs">辩论课程</a>
+            <a href="programs.html#calendar">学期日历</a>
+            <a href="programs.html#holiday">假期课程</a>
+            <a href="programs.html#workshops">工作坊</a>
+          </div>
+        </div>
         <a href="coaches.html">教练</a>
-        <a href="competitions.html">赛事</a>
+        <div class="nav__item">
+          <a href="competitions.html">赛事</a>
+          <div class="nav__sub">
+            <a href="competitions.html#results">往期赛事</a>
+            <a href="competitions.html#future">未来赛事</a>
+          </div>
+        </div>
         <a href="contact.html">联系我们</a>
       </div>
       <a class="nav__lang" href="../pay.html" lang="en" hreflang="en-AU">EN</a>
@@ -59,8 +73,18 @@
       <div class="menu__links">
         <a href="index.html"><span style="--i:0">首页</span></a>
         <a href="programs.html"><span style="--i:1">课程</span></a>
+        <div class="menu__sub">
+          <a href="programs.html#programs"><span style="--i:1">辩论课程</span></a>
+          <a href="programs.html#calendar"><span style="--i:1">学期日历</span></a>
+          <a href="programs.html#holiday"><span style="--i:1">假期课程</span></a>
+          <a href="programs.html#workshops"><span style="--i:1">工作坊</span></a>
+        </div>
         <a href="coaches.html"><span style="--i:2">教练</span></a>
         <a href="competitions.html"><span style="--i:3">赛事</span></a>
+        <div class="menu__sub">
+          <a href="competitions.html#results"><span style="--i:3">往期赛事</span></a>
+          <a href="competitions.html#future"><span style="--i:3">未来赛事</span></a>
+        </div>
         <a href="contact.html"><span style="--i:4">联系我们</span></a>
       </div>
       <div class="menu__foot">
@@ -78,7 +102,7 @@
         <figure class="band__photo band__photo--no-phone"><img src="../hero-pay.jpg" alt="占位图：Balwyn 校区的照片" width="1200" height="900"></figure>
         <h1 class="eyebrow" id="page-title">在线缴纳辩论课程费用</h1>
         <p class="h2">一分钟<em>完成缴费。</em></p>
-        <p class="lede">通过银行卡或 PayTo 缴纳学期费用或工作坊费用，Stripe 会将收据发送到您的邮箱。</p>
+        <p class="lede">通过银行卡或 PayTo 支付学期套餐，Stripe 会将收据发送到您的邮箱。</p>
       </div>
     </section>
 
@@ -87,18 +111,25 @@
         <form class="pay" novalidate data-pay>
           <div class="bezel pay__order">
             <div class="bezel__core form">
-              <fieldset class="field">
-                <legend>您要支付哪一项？</legend>
-                <div class="choice">
-                  <label><input type="radio" name="item" value="term" data-price="" checked><span>学期费用</span></label>
-                  <label><input type="radio" name="item" value="series" data-price="100"><span>工作坊全套 · $100</span></label>
-                  <label><input type="radio" name="item" value="workshop" data-price="30"><span>单次工作坊 · $30</span></label>
+              <div class="field">
+                <label for="pay-item">套餐（澳元，含 GST）</label>
+                <select id="pay-item" name="item">
+                  <option value="early-bird" data-price="625" data-until="2026-12-22">$625 · 早鸟学期套餐（原价 $660）</option>
+                  <option value="term-1" data-price="660">$660 · 第一学期全期套餐</option>
+                  <option value="combo" data-price="1340" data-until="2026-12-22">$1,340 · 第一、第二学期组合套餐</option>
+                </select>
+              </div>
+              <div aria-live="polite">
+                <div class="package package--offer" data-package="early-bird">
+                  <p class="package__price"><s><span class="sr-only">原价</span> $660</s> <b><span class="sr-only">现价</span> $625</b></p>
+                  <p>早鸟价，请于 2026 年 12 月 22 日前（含当日）付款。</p>
                 </div>
-              </fieldset>
-              <div class="field" data-amount-field>
-                <label for="pay-amount">发票金额（澳元，含 GST）</label>
-                <input id="pay-amount" name="amount" type="text" inputmode="decimal" required aria-describedby="pay-amount-error">
-                <span class="field__error" id="pay-amount-error"></span>
+                <div class="package" data-package="term-1" hidden>
+                  <p>第一学期，共 8 周。</p>
+                </div>
+                <div class="package" data-package="combo" hidden>
+                  <p>第一学期（8 周，$660）与第二学期（10 周，$825），组合价 $1,340。请于 2026 年 12 月 22 日前（含当日）付款。</p>
+                </div>
               </div>
               <div class="field">
                 <label for="pay-student">学生姓名</label>
@@ -174,7 +205,7 @@
           <ul>
             <li><a href="programs.html#programs">学期课程</a></li>
             <li><a href="programs.html#timetable">课表</a></li>
-            <li><a href="competitions.html#workshops">2026 工作坊系列</a></li>
+            <li><a href="programs.html#workshops">2026 工作坊系列</a></li>
           </ul>
         </div>
         <div>
@@ -207,6 +238,6 @@
 
   <script src="../api.js?v=3" defer></script>
   <script src="../main.js?v=17" defer></script>
-  <script src="../pay.js?v=7" defer></script>
+  <script src="../pay.js?v=8" defer></script>
 </body>
 </html>
