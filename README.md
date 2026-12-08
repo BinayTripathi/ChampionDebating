@@ -38,6 +38,7 @@ The production domain lives in `site.config.json`. If it changes, update the can
 | File | Purpose |
 |---|---|
 | `index.html`, `programs.html`, `coaches.html`, `competitions.html`, `contact.html` | The site's pages |
+| `404.html` | Shown by CloudFront for any missing address; its links are absolute for that reason |
 | `scene.js` | Hero animation (Canvas 2D, no library) |
 | `motions-of-the-week.js` | The rotating list of motions for the home page card |
 | `zh/`, `i18n/zh.json`, `tools/build-zh.mjs` | The Chinese site, its translations and the script that builds it |
