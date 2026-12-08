@@ -8,27 +8,24 @@
   const form = document.querySelector('[data-pay]');
   if (!form) return;
 
-  const MIN_AMOUNT = 1;
-  const MAX_AMOUNT = 5000;
   const isZh = document.documentElement.lang.startsWith('zh');
   const TEXT = isZh ? {
     required: '请填写此项。', email: '请输入有效的邮箱地址。', mobile: '请输入有效的手机号码。',
-    amount: '请输入发票上的金额，范围为 $1 至 $5,000。', offline: '在线缴费暂未开通。',
+    offline: '在线缴费暂未开通。',
     humanCheck: '请先完成人机验证。', failed: '无法继续付款，请重试。', paid: '谢谢！您的付款正在确认中。',
   } : {
     required: 'Please fill in this field.', email: 'Please enter a valid email address.',
-    mobile: 'Please enter a valid mobile number.', amount: 'Enter the amount on your invoice, from $1 to $5,000.',
+    mobile: 'Please enter a valid mobile number.',
     offline: 'Online payments aren’t available yet.', humanCheck: 'Please complete the check that you’re not a robot.',
     failed: 'We couldn’t continue to payment. Please try again.', paid: 'Thank you. Your payment is being confirmed.',
   };
   const money = new Intl.NumberFormat(isZh ? 'zh-CN' : 'en-AU', { style: 'currency', currency: 'AUD' });
 
-  const amount = form.querySelector('#pay-amount');
+  const item = form.querySelector('#pay-item');
   const email = form.querySelector('#pay-email');
   const student = form.querySelector('#pay-student');
   const payer = form.querySelector('#pay-payer');
   const mobile = form.querySelector('#pay-mobile');
-  const amountField = form.querySelector('[data-amount-field]');
   const total = form.querySelector('[data-total]');
   const submit = form.querySelector('[type="submit"]');
   const formError = form.querySelector('[data-form-error]');
@@ -41,10 +38,8 @@
     return;
   }
 
-  form.addEventListener('change', (event) => {
-    if (event.target.name === 'item') update();
-  });
-  amount.addEventListener('input', update);
+  removeEndedPackages();
+  item.addEventListener('change', update);
   update();
 
   if (!window.siteApi.isConfigured()) {
@@ -57,18 +52,25 @@
   // A fresh submission makes a new Stripe session; the abandoned one expires and stays out of the CSV.
   checkoutPanel.querySelector('[data-change-details]').addEventListener('click', () => location.reload());
 
+  // data-until is the last day a package is sold, in Melbourne time. en-CA writes dates as YYYY-MM-DD.
+  function removeEndedPackages() {
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Melbourne' }).format(new Date());
+    item.querySelectorAll('[data-until]').forEach((option) => {
+      if (option.dataset.until < today) option.remove();
+    });
+  }
+
   function update() {
-    const isFixedPrice = Boolean(getItem().dataset.price);
-    amountField.hidden = isFixedPrice;
-    amount.required = !isFixedPrice;
-    total.textContent = money.format(getTotal());
+    form.querySelectorAll('[data-package]').forEach((details) => {
+      details.hidden = details.dataset.package !== item.value;
+    });
+    total.textContent = money.format(item.selectedOptions[0].dataset.price);
   }
 
   async function handleSubmit(event) {
     event.preventDefault();
     formError.textContent = '';
     const errors = [
-      [amount, amount.required && !getTotal() ? TEXT.amount : ''],
       [student, student.value.trim().length > 1 ? '' : TEXT.required],
       [payer, payer.value.trim().length > 1 ? '' : TEXT.required],
       [email, getEmailError()],
@@ -91,9 +93,8 @@
     submit.disabled = true;
     try {
       const payment = await window.siteApi.post('/payments', {
-        item: getItem().value,
-        // The server charges its own price for a fixed item, so this figure only counts for term fees.
-        amount: Math.round(getTotal() * 100),
+        // The server charges its own price for each item, so no amount is sent.
+        item: item.value,
         studentName: student.value.trim(),
         payerName: payer.value.trim(),
         payerEmail: email.value.trim(),
@@ -136,14 +137,5 @@
   function getMobileError() {
     if (mobile.validity.valueMissing) return TEXT.required;
     return mobile.validity.patternMismatch ? TEXT.mobile : '';
-  }
-
-  function getItem() {
-    return form.querySelector('[name="item"]:checked');
-  }
-
-  function getTotal() {
-    const value = Number(String(getItem().dataset.price || amount.value).replace(/[^\d.]/g, ''));
-    return value >= MIN_AMOUNT && value <= MAX_AMOUNT ? value : 0;
   }
 })();

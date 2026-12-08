@@ -399,6 +399,23 @@ ul { list-style: none; }
   background: var(--red-bright);
 }
 
+.nav__item { position: relative; display: flex; }
+.nav__item > a { position: relative; padding-right: 34px; }
+.nav__item > a::before {
+  content: ""; position: absolute; right: 18px; top: 50%; width: 7px; height: 7px; margin-top: -6px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
+}
+/* The clear top padding bridges the gap to the tab, so the menu stays open as the pointer crosses it. */
+.nav__sub {
+  position: absolute; top: 100%; left: 0; min-width: 100%; padding-top: 14px;
+  opacity: 0; visibility: hidden; transition: opacity 0.2s var(--ease), visibility 0.2s;
+}
+.nav__item:hover .nav__sub, .nav__item:focus-within .nav__sub { opacity: 1; visibility: visible; }
+.nav__sub a { display: block; padding: 12px 20px; border-radius: 0; font-size: 1.02rem; white-space: nowrap; background: #fff; }
+.nav__sub a:hover { background: var(--sky-pale); }
+.nav__sub a:first-child { border-radius: 16px 16px 0 0; }
+.nav__sub a:last-child { border-radius: 0 0 16px 16px; box-shadow: 0 24px 32px -20px rgba(10, 28, 76, 0.55); }
+
 .nav__lang {
   display: grid; place-items: center;
   min-width: 44px; height: 44px; padding: 0 14px; margin-right: 10px; white-space: nowrap;
@@ -435,7 +452,8 @@ ul { list-style: none; }
   z-index: var(--z-menu);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
+  overflow-y: auto;
   gap: 40px;
   padding: 120px 28px 48px;
   color: var(--text-light);
@@ -460,6 +478,9 @@ ul { list-style: none; }
 }
 .menu.is-open .menu__links span { transform: none; opacity: 1; }
 .menu__links a[aria-current="page"] span { font-style: italic; color: var(--sky); }
+.menu__sub { padding: 0 0 8px 4px; }
+.menu__sub a { padding: 8px 0; }
+.menu__sub span { font-size: 1.15rem; line-height: 1.4; color: var(--sky-soft); }
 .menu__foot { opacity: 0; transition: opacity 0.8s var(--ease) 0.5s; }
 .menu.is-open .menu__foot { opacity: 1; }
 
@@ -559,6 +580,35 @@ ul { list-style: none; }
 .principles h3 { margin-bottom: 12px; }
 .principles p { color: var(--text-dark-muted); max-width: 46ch; }
 .tournament__logo { width: 64px; height: 64px; padding: 6px; border-radius: 12px; object-fit: contain; background: #fff; }
+
+.future { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.future li { display: flex; align-items: center; gap: 20px; padding: 18px; border-radius: 1.25rem; background: #fff; color: var(--text-dark); }
+.future h3 { font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
+.future__logo { flex: none; display: grid; place-items: center; width: 108px; height: 76px; }
+.future__logo img { max-width: 100%; max-height: 76px; }
+.future__logo b { font-size: 1.5rem; color: var(--blue); }
+
+/* ---------- Term calendar ---------- */
+
+.calendar__legend { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 28px; font-size: 0.95rem; }
+.calendar__legend li { display: flex; align-items: center; gap: 10px; }
+.calendar__legend li::before { content: ""; width: 18px; height: 18px; border-radius: 5px; background: var(--day, #fff); box-shadow: var(--ring, none); }
+.calendar .is-sun, .calendar__legend .is-sun { --day: #0f766e; --day-text: #fff; }
+.calendar .is-wed, .calendar__legend .is-wed { --day: var(--gold); --day-text: var(--ink); }
+.calendar .is-thu, .calendar__legend .is-thu { --day: #1e40b8; --day-text: #fff; }
+.calendar .is-first, .calendar__legend .is-first { --ring: inset 0 0 0 3px #facc15; }
+.calendar .is-anzac, .calendar__legend .is-anzac { --ring: inset 0 0 0 3px var(--red-bright); }
+.calendar__months { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: start; }
+.calendar__terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; align-items: start; margin-top: 20px; }
+.month, .term-dates { width: 100%; padding: 14px; border-radius: 1.25rem; background: #fff; box-shadow: inset 0 0 0 1px var(--hair-dark); table-layout: fixed; border-spacing: 3px; text-align: center; font-variant-numeric: tabular-nums; }
+.month caption, .term-dates caption { padding: 8px 0; font-weight: 700; font-size: 1.1rem; color: var(--blue); }
+.month th, .term-dates thead th { padding: 4px 0; font-size: 0.78rem; font-weight: 600; color: var(--text-dark-muted); }
+.month td { height: 44px; border-radius: 8px; font-size: 0.95rem; line-height: 1.15; color: var(--day-text, inherit); background: var(--day, none); box-shadow: var(--ring, none); }
+.month td[class] { font-weight: 700; }
+.month small { display: block; font-size: 0.68rem; font-weight: 500; }
+.term-dates { border-spacing: 0; }
+.term-dates tbody th, .term-dates td { padding: 9px 4px; border-top: 1px solid var(--hair-dark); font-size: 0.95rem; }
+.term-dates td { box-shadow: var(--ring, none); }
 
 /* ---------- Pathway stages (Z-axis cascade) ---------- */
 
@@ -949,6 +999,7 @@ ul { list-style: none; }
   box-shadow: inset 0 0 0 1px var(--hair-dark);
   transition: box-shadow 0.5s var(--ease), background-color 0.5s var(--ease);
 }
+.field select { text-overflow: ellipsis; }
 .field textarea { min-height: 130px; resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none;
@@ -1074,6 +1125,11 @@ body.menu-open .book-bar { visibility: hidden; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .pay-section { padding-top: clamp(48px, 6vw, 80px); }
 .pay { max-width: 640px; margin: 0 auto; }
+.package { padding: 16px 18px; border-radius: 16px; font-size: 0.95rem; background: var(--cream); }
+.package--offer { background: rgba(216, 176, 98, 0.22); box-shadow: inset 0 0 0 1.5px var(--gold); }
+.package__price { display: flex; align-items: baseline; gap: 14px; }
+.package__price s { font-size: 1.3rem; color: var(--text-dark-muted); text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.package__price b { font-size: 2.2rem; line-height: 1.2; color: var(--red); }
 .pay__total {
   display: flex; justify-content: space-between; align-items: baseline;
   padding-top: 18px; border-top: 1px solid var(--hair-dark);

@@ -41,6 +41,7 @@ The production domain lives in `site.config.json`. If it changes, update the can
 | `scene.js` | Hero animation (Canvas 2D, no library) |
 | `motions-of-the-week.js` | The rotating list of motions for the home page card |
 | `zh/`, `i18n/zh.json`, `tools/build-zh.mjs` | The Chinese site, its translations and the script that builds it |
+| `calendar.js` | The term calendar on the Programs page; the term dates are at the top |
 | `main.js` | Navigation, scroll reveals, card tilt, counters, enquiry form |
 | `options.html`, `options.js` | Alternative hero animations kept for later; `noindex` and not linked from the site |
 | `Logo.jpg` | Original logo artwork; `logo-mark.png`, `favicon.png`, `apple-touch-icon.png` and `og-image.png` are derived from it |

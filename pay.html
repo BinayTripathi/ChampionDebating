@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pay Debating Fees Online | Champion Debating</title>
-  <meta name="description" content="Pay Champion Debating term fees or a workshop online by card or PayTo, and get an emailed receipt. Debate coaching in Balwyn, Glen Waverley and online.">
+  <meta name="description" content="Pay Champion Debating term fees online by card or PayTo, and get an emailed receipt. Debate coaching in Balwyn, Glen Waverley and online.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://www.championdebating.com.au/pay.html">
   <link rel="alternate" hreflang="en-AU" href="https://www.championdebating.com.au/pay.html">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Champion Debating">
   <meta property="og:locale" content="en_AU">
   <meta property="og:title" content="Pay Debating Fees Online | Champion Debating">
-  <meta property="og:description" content="Pay Champion Debating term fees or a workshop online by card or PayTo, and get an emailed receipt. Debate coaching in Balwyn, Glen Waverley and online.">
+  <meta property="og:description" content="Pay Champion Debating term fees online by card or PayTo, and get an emailed receipt. Debate coaching in Balwyn, Glen Waverley and online.">
   <meta property="og:url" content="https://www.championdebating.com.au/pay.html">
   <meta property="og:image" content="https://www.championdebating.com.au/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=97">
+  <link rel="stylesheet" href="styles.css?v=98">
   <script src="https://js.stripe.com/endive/stripe.js"></script>
 </head>
 <body>
@@ -43,9 +43,22 @@
       </a>
       <div class="nav__links">
         <a href="index.html">Home</a>
-        <a href="programs.html">Programs</a>
+        <div class="nav__item">
+          <a href="programs.html">Programs</a>
+          <div class="nav__sub">
+            <a href="programs.html#programs">Debating program</a>
+            <a href="programs.html#holiday">Holiday program</a>
+            <a href="programs.html#workshops">Workshops</a>
+          </div>
+        </div>
         <a href="coaches.html">Coaches</a>
-        <a href="competitions.html">Competitions</a>
+        <div class="nav__item">
+          <a href="competitions.html">Competitions</a>
+          <div class="nav__sub">
+            <a href="competitions.html#results">Past competitions</a>
+            <a href="competitions.html#future">Future competitions</a>
+          </div>
+        </div>
         <a href="contact.html">Contact</a>
       </div>
       <a class="nav__lang" href="zh/pay.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
@@ -58,8 +71,17 @@
       <div class="menu__links">
         <a href="index.html"><span style="--i:0">Home</span></a>
         <a href="programs.html"><span style="--i:1">Programs</span></a>
+        <div class="menu__sub">
+          <a href="programs.html#programs"><span style="--i:1">Debating program</span></a>
+          <a href="programs.html#holiday"><span style="--i:1">Holiday program</span></a>
+          <a href="programs.html#workshops"><span style="--i:1">Workshops</span></a>
+        </div>
         <a href="coaches.html"><span style="--i:2">Coaches</span></a>
         <a href="competitions.html"><span style="--i:3">Competitions</span></a>
+        <div class="menu__sub">
+          <a href="competitions.html#results"><span style="--i:3">Past competitions</span></a>
+          <a href="competitions.html#future"><span style="--i:3">Future competitions</span></a>
+        </div>
         <a href="contact.html"><span style="--i:4">Contact</span></a>
       </div>
       <div class="menu__foot">
@@ -77,7 +99,7 @@
         <figure class="band__photo band__photo--no-phone"><img src="hero-pay.jpg" alt="Placeholder for a photo of the Balwyn campus" width="1200" height="900"></figure>
         <h1 class="eyebrow" id="page-title">Pay debating fees online</h1>
         <p class="h2">Pay your fees in <em>a minute.</em></p>
-        <p class="lede">Pay term fees or a workshop by card or PayTo, and Stripe will email you a receipt.</p>
+        <p class="lede">Pay your term package by card or PayTo, and Stripe will email you a receipt.</p>
       </div>
     </section>
 
@@ -86,18 +108,25 @@
         <form class="pay" novalidate data-pay>
           <div class="bezel pay__order">
             <div class="bezel__core form">
-              <fieldset class="field">
-                <legend>What are you paying for?</legend>
-                <div class="choice">
-                  <label><input type="radio" name="item" value="term" data-price="" checked><span>Term fees</span></label>
-                  <label><input type="radio" name="item" value="series" data-price="100"><span>Workshop series · $100</span></label>
-                  <label><input type="radio" name="item" value="workshop" data-price="30"><span>One workshop · $30</span></label>
+              <div class="field">
+                <label for="pay-item">Package (AUD, including GST)</label>
+                <select id="pay-item" name="item">
+                  <option value="early-bird" data-price="625" data-until="2026-12-22">$625 · Early Bird Term Package (was $660)</option>
+                  <option value="term-1" data-price="660">$660 · Term 1 Full Package</option>
+                  <option value="combo" data-price="1340" data-until="2026-12-22">$1,340 · Combo Package, Term 1 &amp; Term 2</option>
+                </select>
+              </div>
+              <div aria-live="polite">
+                <div class="package package--offer" data-package="early-bird">
+                  <p class="package__price"><s><span class="sr-only">Original price</span> $660</s> <b><span class="sr-only">Now</span> $625</b></p>
+                  <p>Early bird price. Pay by 22 December 2026.</p>
                 </div>
-              </fieldset>
-              <div class="field" data-amount-field>
-                <label for="pay-amount">Amount on your invoice (AUD, including GST)</label>
-                <input id="pay-amount" name="amount" type="text" inputmode="decimal" required aria-describedby="pay-amount-error">
-                <span class="field__error" id="pay-amount-error"></span>
+                <div class="package" data-package="term-1" hidden>
+                  <p>Term 1, 8 weeks.</p>
+                </div>
+                <div class="package" data-package="combo" hidden>
+                  <p>Term 1 (8 weeks, $660) and Term 2 (10 weeks, $825), together for $1,340. Pay by 22 December 2026.</p>
+                </div>
               </div>
               <div class="field">
                 <label for="pay-student">Student’s name</label>
@@ -173,7 +202,7 @@
           <ul>
             <li><a href="programs.html#programs">Term classes</a></li>
             <li><a href="programs.html#timetable">Timetable</a></li>
-            <li><a href="competitions.html#workshops">Workshop series 2026</a></li>
+            <li><a href="programs.html#workshops">Workshop series 2026</a></li>
           </ul>
         </div>
         <div>
@@ -206,6 +235,6 @@
 
   <script src="api.js?v=3" defer></script>
   <script src="main.js?v=17" defer></script>
-  <script src="pay.js?v=7" defer></script>
+  <script src="pay.js?v=8" defer></script>
 </body>
 </html>
