@@ -39,6 +39,8 @@
   }
 
   removeEndedPackages();
+  // The $1 test item is for checking live payments; only pay.html?test shows it.
+  if (!new URLSearchParams(location.search).has('test')) item.querySelector('[data-test]').remove();
   item.addEventListener('change', update);
   update();
 
