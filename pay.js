@@ -23,7 +23,8 @@
 
   const item = form.querySelector('#pay-item');
   const email = form.querySelector('#pay-email');
-  const student = form.querySelector('#pay-student');
+  const studentFirst = form.querySelector('#pay-student-first');
+  const studentLast = form.querySelector('#pay-student-last');
   const payer = form.querySelector('#pay-payer');
   const mobile = form.querySelector('#pay-mobile');
   const total = form.querySelector('[data-total]');
@@ -73,7 +74,8 @@
     event.preventDefault();
     formError.textContent = '';
     const errors = [
-      [student, student.value.trim().length > 1 ? '' : TEXT.required],
+      [studentFirst, studentFirst.value.trim() ? '' : TEXT.required],
+      [studentLast, studentLast.value.trim() ? '' : TEXT.required],
       [payer, payer.value.trim().length > 1 ? '' : TEXT.required],
       [email, getEmailError()],
       [mobile, getMobileError()],
@@ -97,7 +99,8 @@
       const payment = await window.siteApi.post('/payments', {
         // The server charges its own price for each item, so no amount is sent.
         item: item.value,
-        studentName: student.value.trim(),
+        // The API keeps one studentName, so the two boxes are joined here.
+        studentName: `${studentFirst.value.trim()} ${studentLast.value.trim()}`,
         payerName: payer.value.trim(),
         payerEmail: email.value.trim(),
         payerMobile: mobile.value.trim(),
