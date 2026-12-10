@@ -102,7 +102,6 @@
         <figure class="band__photo band__photo--no-phone"><img src="../showcase-students.jpg" alt="身穿校服的学员在 Champion Debating 展示赛上合影" width="1200" height="900"></figure>
         <h1 class="eyebrow" id="page-title">在线缴纳辩论课程费用</h1>
         <p class="h2">一分钟<em>完成缴费。</em></p>
-        <p class="lede">通过银行卡或 PayTo 支付学期套餐，Stripe 会将收据发送到您的邮箱。</p>
       </div>
     </section>
 
@@ -116,33 +115,40 @@
                 <select id="pay-item" name="item">
                   <option value="early-bird" data-price="625" data-until="2026-12-22">$625 · 早鸟学期套餐（原价 $660）</option>
                   <option value="term-1" data-price="660">$660 · 第一学期全期套餐</option>
-                  <option value="combo" data-price="1340" data-until="2026-12-22">$1,340 · 第一、第二学期组合套餐</option>
+                  <option value="combo" data-price="1385" data-until="2026-12-22">$1,385 · 第一、第二学期组合套餐</option>
                   <option value="test" data-price="1" data-test>$1 · 测试付款</option>
                 </select>
               </div>
               <div aria-live="polite">
                 <div class="package package--offer" data-package="early-bird">
                   <p class="package__price"><s><span class="sr-only">原价</span> $660</s> <b><span class="sr-only">现价</span> $625</b></p>
-                  <p>早鸟价，请于 2026 年 12 月 22 日前（含当日）付款。</p>
+                  <p>早鸟价。 <mark class="package__due">请于 2026 年 12 月 22 日前（含当日）付款。</mark></p>
                 </div>
                 <div class="package" data-package="term-1" hidden>
                   <p class="package__price"><b>$660</b></p>
                   <p>第一学期，共 8 周。</p>
                 </div>
                 <div class="package package--offer" data-package="combo" hidden>
-                  <p class="package__price"><s><span class="sr-only">原价</span> $1,485</s> <b><span class="sr-only">现价</span> $1,340</b></p>
+                  <p class="package__price"><s><span class="sr-only">原价</span> $1,485</s> <b><span class="sr-only">现价</span> $1,385</b></p>
                   <ul class="package__terms">
                     <li><span>第一学期 · 8 周</span> <span>$660</span></li>
                     <li><span>第二学期 · 10 周</span> <span>$825</span></li>
-                    <li><span>组合优惠</span> <span>−$145</span></li>
+                    <li><span>组合优惠</span> <span>−$100</span></li>
                   </ul>
-                  <p>组合价，请于 2026 年 12 月 22 日前（含当日）付款。</p>
+                  <p>组合价。 <mark class="package__due">请于 2026 年 12 月 22 日前（含当日）付款。</mark></p>
                 </div>
               </div>
-              <div class="field">
-                <label for="pay-student">学生姓名</label>
-                <input id="pay-student" name="studentName" type="text" autocomplete="off" required aria-describedby="pay-student-error">
-                <span class="field__error" id="pay-student-error"></span>
+              <div class="form__row">
+                <div class="field">
+                  <label for="pay-student-first">学生名字</label>
+                  <input id="pay-student-first" name="studentFirstName" type="text" autocomplete="off" required aria-describedby="pay-student-first-error">
+                  <span class="field__error" id="pay-student-first-error"></span>
+                </div>
+                <div class="field">
+                  <label for="pay-student-last">学生姓氏</label>
+                  <input id="pay-student-last" name="studentSurname" type="text" autocomplete="off" required aria-describedby="pay-student-last-error">
+                  <span class="field__error" id="pay-student-last-error"></span>
+                </div>
               </div>
               <div class="field">
                 <label for="pay-payer">家长姓名</label>
